@@ -1,0 +1,26 @@
+table xInitiative
+	lineageTag: d0a22b68-8122-4b00-a192-ae5d4ea2bbe2
+
+	measure 'Initiative Value' = SELECTEDVALUE('xInitiative'[Initiative], 111)
+		formatString: 0
+		lineageTag: dd0506c1-3de0-4c9a-8194-7b84c1b39f1a
+
+	column Initiative
+		formatString: 0
+		lineageTag: a83a2410-0564-4db0-8d3e-a8f953ce6392
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xInitiative-a1f9448b-436f-4a21-a1e3-e0f076a35ff8 = calculated
+		mode: import
+		source = GENERATESERIES(75, 125, 1)
+
+	annotation PBI_Id = 71aecd6e416144c187136838172d2e4f
+

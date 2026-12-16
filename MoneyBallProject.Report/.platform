@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MoneyBallProject"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7745f89a-4e28-49c1-bc0c-488c377f978a"
+  }
+}

@@ -1,0 +1,25 @@
+table _Measures
+	lineageTag: 1c9c10d2-0070-4cec-88ef-c5891e66055a
+
+	measure tbBoxWhisker_StatComparison =
+			
+			IF(HASONEVALUE(Backgrounds[Background]),
+			    "Level 1 Stats compared to averages for other backgrounds and other " & SELECTEDVALUE(Backgrounds[Background]) & "S",
+			    "Level 1 Stats compared to averages for other backgrounds")
+		lineageTag: 1627fe62-83b6-42cb-8dda-fb37dd064c1b
+
+	column Value
+		formatString: 0
+		lineageTag: 277134b0-d95f-405e-b6af-9009695cac23
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures-d50ab1d2-4d89-43b3-8548-e02e0fac1f2f = calculated
+		mode: import
+		source = {1}
+
+	annotation PBI_Id = a35b51ae5068474e8fc41577679f36a1
+

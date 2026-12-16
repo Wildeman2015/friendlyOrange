@@ -1,0 +1,127 @@
+table Averages
+	excludeFromModelRefresh
+	lineageTag: d5fb2012-c943-473f-940b-ac82881652b0
+
+	measure AvgResDelt = IF(HASONEVALUE(Averages[Index]),SELECTEDVALUE(Averages[AvgRes])-20,0)
+		lineageTag: 88bcdd6c-25f7-4b74-818a-a9fc4549fa66
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure AvgAttDelt = IF(HASONEVALUE(Averages[Index]),SELECTEDVALUE(Averages[AvgMAtt])-29,0)
+		lineageTag: 3db28f07-c36c-415b-8238-6b6be1b4ff9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgHP
+		dataType: double
+		lineageTag: 11cf3f5e-36ba-40b9-a046-467cb9b2f569
+		summarizeBy: sum
+		sourceColumn: AvgHP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgFat
+		dataType: double
+		lineageTag: f23b72ae-cbd4-4aeb-9aee-ecbc02a5101c
+		summarizeBy: sum
+		sourceColumn: AvgFat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgRes
+		dataType: double
+		lineageTag: 5f6e105f-a6a7-4b72-9fbb-4f4847112e88
+		summarizeBy: sum
+		sourceColumn: AvgRes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgInit
+		dataType: double
+		lineageTag: 542f7df9-98b8-409c-ae81-b65e485ef678
+		summarizeBy: sum
+		sourceColumn: AvgInit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgMAtt
+		dataType: double
+		lineageTag: 1a8deeb0-f210-4ff2-b313-797c7097cffb
+		summarizeBy: sum
+		sourceColumn: AvgMAtt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgRAtt
+		dataType: double
+		lineageTag: 496afa59-5cd4-4e18-b89b-baf8677853dc
+		summarizeBy: sum
+		sourceColumn: AvgRAtt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgMDef
+		dataType: double
+		lineageTag: 4ecff3d6-5f58-4760-a5d5-93615a4f04cf
+		summarizeBy: sum
+		sourceColumn: AvgMDef
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgRDef
+		dataType: double
+		lineageTag: 31294259-d4c5-4a9a-9783-05d680edc3c6
+		summarizeBy: sum
+		sourceColumn: AvgRDef
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AvgPoints
+		dataType: string
+		lineageTag: bebd67b6-eacf-4c21-8ab0-f84b68fc4de8
+		summarizeBy: none
+		sourceColumn: AvgPoints
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 94531c04-4fde-4931-9c38-8533d74a8ad3
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Averages-f01bafad-3d56-4f2d-a39d-ab4bf9a76982 = m
+		mode: import
+		source =
+				let
+				    Source = Web.BrowserContents("https://battlebrothers.fandom.com/wiki/Character_Backgrounds#Attr._Ranges"),
+				    #"Extracted Table From Html" = Html.Table(Source, {{"Column1", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(1)"}, {"Column2", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(2)"}, {"Column3", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(3)"}, {"Column4", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(4)"}, {"Column5", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(5)"}, {"Column6", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(6)"}, {"Column7", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(7)"}, {"Column8", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(8)"}, {"Column9", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(9)"}, {"Column10", "DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR > :nth-child(10)"}}, [RowSelector="DIV.wds-tab__content:nth-child(4) > TABLE.article-table.sortable.jquery-tablesorter:nth-child(2) > * > TR"]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Extracted Table From Html",{{"Column1", type text}, {"Column2", type number}, {"Column3", type number}, {"Column4", type number}, {"Column5", type number}, {"Column6", type number}, {"Column7", type number}, {"Column8", type number}, {"Column9", type number}, {"Column10", type text}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",1),
+				    #"Removed Columns" = Table.RemoveColumns(#"Removed Top Rows",{"Column1"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Column2", "AvgHP"}, {"Column3", "AvgFat"}, {"Column4", "AvgRes"}, {"Column5", "AvgInit"}, {"Column6", "AvgMAtt"}, {"Column7", "AvgRAtt"}, {"Column8", "AvgMDef"}, {"Column9", "AvgRDef"}, {"Column10", "AvgPoints"}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Renamed Columns", "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+

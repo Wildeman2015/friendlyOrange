@@ -1,0 +1,17 @@
+table Stats
+	lineageTag: 8bf67ef2-9ed4-4c4e-adaa-930de84fd088
+
+	column Value
+		lineageTag: 4659d49e-3126-4179-9b25-7fa4ca47a907
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stats-0332a2e1-edca-4a57-aca9-0df950e12bbf = calculated
+		mode: import
+		source = {"HP","Fat","Res","Init","MAtt","RAtt","MDef","RDef"}
+
+	annotation PBI_Id = d525ac87ddb64e90842e45190a92deb8
+

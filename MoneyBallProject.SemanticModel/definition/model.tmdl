@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Ranges","Averages","Backgrounds","FlatAverages","FlatRanges"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Ranges
+ref table DateTableTemplate_8d76781e-dc8b-4a75-b255-439a3045584f
+ref table Averages
+ref table Backgrounds
+ref table Stats
+ref table xHP
+ref table xFatigue
+ref table xResolve
+ref table xInitiative
+ref table xMeleeAttack
+ref table xRangedAttack
+ref table xMeleeDefense
+ref table xRangedDefense
+ref table TestTable
+ref table testTable2
+ref table FlatAverages
+ref table FlatRanges
+ref table _Measures
+
+ref cultureInfo en-US
+

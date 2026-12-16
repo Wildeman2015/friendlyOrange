@@ -1,0 +1,26 @@
+table xMeleeDefense
+	lineageTag: 592ba508-800c-4fa1-a632-ea16abf4718c
+
+	measure 'MeleeDefense Value' = SELECTEDVALUE('xMeleeDefense'[MeleeDefense], 7)
+		formatString: 0
+		lineageTag: 1378a0da-cff1-4550-bd17-bf269a7bf0ee
+
+	column MeleeDefense
+		formatString: 0
+		lineageTag: 77e62688-10fc-4d47-b420-f83c5caaf390
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xMeleeDefense-10ea3b22-a95d-4e11-9784-32b260168395 = calculated
+		mode: import
+		source = GENERATESERIES(-5, 20, 1)
+
+	annotation PBI_Id = 9d326172759e4d7993cb258c4bb4ef7d
+

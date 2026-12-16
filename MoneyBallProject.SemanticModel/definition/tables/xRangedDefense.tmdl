@@ -1,0 +1,26 @@
+table xRangedDefense
+	lineageTag: 65bbe8d5-bcda-4f3b-8e56-2b7338a7bd33
+
+	measure 'RangedDefense Value' = SELECTEDVALUE('xRangedDefense'[RangedDefense], 6)
+		formatString: 0
+		lineageTag: d3cc7005-158f-4758-821f-616224e6d2bc
+
+	column RangedDefense
+		formatString: 0
+		lineageTag: bedd93ea-b93c-4846-bd8d-5340ad33b113
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xRangedDefense-8f8af2cc-4fb8-4ea3-9769-498f0af0d3b0 = calculated
+		mode: import
+		source = GENERATESERIES(-10, 13, 1)
+
+	annotation PBI_Id = e9fea748293943e2a9c0e2366763d7d0
+

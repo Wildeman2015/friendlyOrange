@@ -1,0 +1,26 @@
+table xRangedAttack
+	lineageTag: 0f524a6e-a5e1-43ae-b0d3-2706b76974c0
+
+	measure 'RangedAttack Value' = SELECTEDVALUE('xRangedAttack'[RangedAttack], 43)
+		formatString: 0
+		lineageTag: 95c081fb-a5c2-4a79-b845-0a3e478e1c93
+
+	column RangedAttack
+		formatString: 0
+		lineageTag: 3d2e5a04-d066-4175-9316-c7112a29ad3f
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xRangedAttack-4a4ecc0a-b2f5-46a5-81f2-09566e306325 = calculated
+		mode: import
+		source = GENERATESERIES(22, 59, 1)
+
+	annotation PBI_Id = fdc249e91a1543c08f972e173012d3ce
+

@@ -1,0 +1,42 @@
+table FlatRanges
+	lineageTag: c9eed62d-34d1-4194-8652-16b7aff4a441
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 1203be98-f53e-4aa4-925a-35d8cf110c13
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute
+		dataType: string
+		lineageTag: e05acdef-1e86-4043-8b21-56129337c4b5
+		summarizeBy: none
+		sourceColumn: Attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: int64
+		formatString: 0
+		lineageTag: bcbe5bcb-6ad6-4ba6-9bdc-fa31fc790f99
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FlatRanges-b4e33eab-8ab8-47f2-9b76-1ffcb715454d = m
+		mode: import
+		source =
+				let
+				    Source = Ranges,
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(Source, {"Index"}, "Attribute", "Value"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Unpivoted Other Columns","Min","",Replacer.ReplaceText,{"Attribute"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Max","",Replacer.ReplaceText,{"Attribute"})
+				in
+				    #"Replaced Value1"
+
+	annotation PBI_ResultType = Exception
+

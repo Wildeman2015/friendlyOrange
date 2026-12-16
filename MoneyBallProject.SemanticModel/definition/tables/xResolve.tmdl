@@ -1,0 +1,26 @@
+table xResolve
+	lineageTag: f1686d71-6b61-413e-ba06-35e980fbde09
+
+	measure 'Resolve Value' = SELECTEDVALUE('xResolve'[Resolve], 43)
+		formatString: 0
+		lineageTag: 316218e7-281a-44e9-93d0-7700b5cc3758
+
+	column Resolve
+		formatString: 0
+		lineageTag: ac79de1e-7112-4912-ab78-7c97494b9bbd
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xResolve-d9ea6c0c-448e-4165-a077-d508ab9d6a06 = calculated
+		mode: import
+		source = GENERATESERIES(15, 60, 1)
+
+	annotation PBI_Id = 336253396fd24eb7a7cfd1e323972657
+

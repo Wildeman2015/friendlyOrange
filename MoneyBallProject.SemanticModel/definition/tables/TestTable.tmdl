@@ -1,0 +1,60 @@
+table TestTable
+	lineageTag: b400c263-9a9a-4a35-b641-2c21fdec1c21
+
+	column Value
+		lineageTag: 9be1e759-2ba8-4da4-ab48-866387907087
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Stats[Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		formatString: 0
+		lineageTag: 689fc29c-06b8-4d2e-9b71-8b5c95d5a78e
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Index]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Axis
+		lineageTag: 22c2a048-d352-44da-8a4e-379b4b6694d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Axis]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stat
+		lineageTag: 54f4d1f2-1d87-4131-8e62-7c3f91282ad3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stat]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		formatString: 0
+		lineageTag: 1245b7a5-6da5-44a2-9706-bed11d4691a0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Score]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition TestTable-50e8a9ff-74b1-44d3-9693-7f0e9fb85383 = calculated
+		mode: import
+		source =
+				
+				GENERATE(Stats,
+				    ROW(
+				        "Axis","3. New Recruit",
+				        "Index",-1,
+				        "Stat",Stats[Value],
+				        "Score",0
+				    )
+				)
+
+	annotation PBI_Id = 125a1adc0dc347339631f4cab4a033cf
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "ReportSection72a1f119d6580d2172b8",
+  "displayName": "Heroes",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "69623892d9ac4f32e31f",
+      "target": "fe884b230b504f0689f8",
+      "type": "DataFilter"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+relationship 1b24a04e-f7d1-4966-9d27-a9989d368f2b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Backgrounds.Index
+	toColumn: Ranges.Index
+
+relationship 2d508f7a-1ea2-4f0b-8de8-dd697cc8c1d7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Backgrounds.Index
+	toColumn: Averages.Index
+
+relationship 1149a061-f023-4b55-a160-a2d0715651ef
+	fromColumn: FlatAverages.Index
+	toColumn: Ranges.Index
+
+relationship f8a0fc54-f154-4997-a5b4-bb33581a3e7c
+	isActive: false
+	fromColumn: FlatAverages.Index
+	toColumn: Averages.Index
+
+relationship 95ff0418-4877-4603-b274-5a5d456a53dc
+	fromColumn: FlatRanges.Index
+	toColumn: Ranges.Index
+
+relationship 16ba415e-07dc-4182-b3c5-d6be864f7fa0
+	isActive: false
+	fromColumn: FlatRanges.Index
+	toColumn: Averages.Index
+

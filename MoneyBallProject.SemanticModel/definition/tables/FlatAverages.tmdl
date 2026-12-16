@@ -1,0 +1,43 @@
+table FlatAverages
+	lineageTag: 57f9ebfb-007d-43be-b2e8-f7acc1a4f8d1
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: f9fbb209-ecb2-4606-a4e3-3bd180a02034
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute
+		dataType: string
+		lineageTag: 7484f407-2f65-4642-848e-23e640a5e80b
+		summarizeBy: none
+		sourceColumn: Attribute
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: fea104b3-4cdb-420e-9624-6e41d3e79eb5
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FlatAverages-a1d889bb-1447-4fe5-958d-5d38dcb34e6e = m
+		mode: import
+		source =
+				let
+				    Source = Averages,
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"AvgPoints"}),
+				    #"Unpivoted Columns" = Table.UnpivotOtherColumns(#"Removed Columns", {"Index"}, "Attribute", "Value"),
+				    #"Replaced Value" = Table.ReplaceValue(#"Unpivoted Columns","Avg","",Replacer.ReplaceText,{"Attribute"})
+				in
+				    #"Replaced Value"
+
+	annotation PBI_ResultType = Table
+

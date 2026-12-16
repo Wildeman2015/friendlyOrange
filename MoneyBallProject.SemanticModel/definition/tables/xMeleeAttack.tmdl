@@ -1,0 +1,26 @@
+table xMeleeAttack
+	lineageTag: afb85a63-34cf-43e2-b79e-7ed908a8dab1
+
+	measure 'MeleeAttack Value' = SELECTEDVALUE('xMeleeAttack'[MeleeAttack], 59)
+		formatString: 0
+		lineageTag: a2170a59-4930-4a2d-b60a-da5588e6616d
+
+	column MeleeAttack
+		formatString: 0
+		lineageTag: f3e0a0f9-f718-45c5-93ae-09e31eb6e3fd
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xMeleeAttack-90045749-4c56-4b40-aaed-1fc8a8413a7d = calculated
+		mode: import
+		source = GENERATESERIES(37, 77, 1)
+
+	annotation PBI_Id = b4cab939afcd4bf88cacad674ce2c8f4
+

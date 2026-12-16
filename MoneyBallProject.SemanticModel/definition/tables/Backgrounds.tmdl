@@ -1,0 +1,34 @@
+table Backgrounds
+	excludeFromModelRefresh
+	lineageTag: bf650cdf-d84c-4607-a014-094c6508c9a8
+
+	column Background
+		dataType: string
+		lineageTag: 69904012-f077-463c-9dda-06c2f4af6e9f
+		summarizeBy: none
+		sourceColumn: Background
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b30a99c-c04c-431e-8deb-36062eaad2c0
+		summarizeBy: none
+		sourceColumn: Index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Backgrounds-4e4637dc-fc33-4d29-887d-f98c34676cb9 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Jack\Desktop\BBBackgrounds.xlsx"), null, true),
+				    Backgrounds_Table = Source{[Item="Backgrounds",Kind="Table"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Backgrounds_Table,{{"Background", type text}}),
+				    #"Added Index" = Table.AddIndexColumn(#"Changed Type", "Index", 1, 1, Int64.Type)
+				in
+				    #"Added Index"
+
+	annotation PBI_ResultType = Table
+

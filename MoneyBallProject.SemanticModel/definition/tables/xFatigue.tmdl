@@ -1,0 +1,26 @@
+table xFatigue
+	lineageTag: e87d33d6-cb40-407e-88d0-5e27093e6d01
+
+	measure 'Fatigue Value' = SELECTEDVALUE('xFatigue'[Fatigue], 102)
+		formatString: 0
+		lineageTag: 644ed7c1-4b24-46e2-969d-e948c0030643
+
+	column Fatigue
+		formatString: 0
+		lineageTag: 59a17697-a00e-43cf-b1ba-acbe557193e4
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xFatigue-0fef6dd1-72b9-4b0a-bb86-db9cd513cc93 = calculated
+		mode: import
+		source = GENERATESERIES(75, 123, 1)
+
+	annotation PBI_Id = 6ce0a8e0028e4cff802c7d42e9169896
+

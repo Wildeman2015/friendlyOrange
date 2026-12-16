@@ -1,0 +1,184 @@
+table testTable2
+	lineageTag: c0a9f00c-7e52-48ab-81ef-a9856c5fe1f6
+
+	measure testMesure = ```
+			
+			
+			
+			    IF(HASONEVALUE(testTable2[Index]),
+			        IF(SELECTEDVALUE(testTable2[Index])>0,
+			            SELECTEDVALUE(testTable2[Score]),
+			            IF(
+			                OR(
+			                    SELECTEDVALUE(testTable2[Score])=xHP[HP Value],
+			                    OR(
+			                        SELECTEDVALUE(testTable2[Score])=60,
+			                        SELECTEDVALUE(testTable2[Score])=50
+			                    )
+			                ),
+			                SELECTEDVALUE(testTable2[Score]),BLANK()
+			    )
+			))
+			```
+		formatString: 0
+		lineageTag: 0f552693-b2df-467b-8358-a8e40c1d1345
+
+	measure testMesure2 = ```
+			
+			    var score = SELECTEDVALUE(testTable2[Score])
+			    var sIndex = SELECTEDVALUE(testTable2[Index])
+			
+			    return
+			
+			    IF(HASONEVALUE(testTable2[Index]),
+			        IF(sIndex>0,
+			            score,
+			                SWITCH(
+			                    SELECTEDVALUE(testTable2[Stat]),
+			                        "HP",IF(sIndex=-1,xHP[HP Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxHP]),score>=MAX(Ranges[MinHP])),score,BLANK())),
+			                        "Fat",IF(sIndex=-1,xFatigue[Fatigue Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxFat]),score>=MAX(Ranges[MinFat])),score,BLANK())),
+			                        "Res",IF(sIndex=-1,xResolve[Resolve Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxRes]),score>=MAX(Ranges[MinRes])),score,BLANK())),
+			                        "Init",IF(sIndex=-1,xInitiative[Initiative Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxInit]),score>=MAX(Ranges[MinInit])),score,BLANK())),
+			                        "MAtt",IF(sIndex=-1,xMeleeAttack[MeleeAttack Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxMAtt]),score>=MAX(Ranges[MinMAtt])),score,BLANK())),
+			                        "MDef",IF(sIndex=-1,xMeleeDefense[MeleeDefense Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxMDef]),score>=MAX(Ranges[MinMDef])),score,BLANK())),
+			                        "RAtt",IF(sIndex=-1,xRangedAttack[RangedAttack Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxRAtt]),score>=MAX(Ranges[MinRAtt])),score,BLANK())),
+			                        "RDef",IF(sIndex=-1,xRangedDefense[RangedDefense Value],
+			                                    IF(AND(score<=MAX(Ranges[MaxRDef]),score>=MAX(Ranges[MinRDef])),score,BLANK())),
+			                        BLANK()
+			                        )
+			                        ),BLANK())
+			
+			
+			```
+		lineageTag: 3d537b59-a543-422a-8a4e-f4d7d9a19236
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis
+		lineageTag: 47145fdf-5d5c-4723-96a8-cfe520c88bc4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Axis]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Index
+		formatString: 0
+		lineageTag: bd322ac4-55dc-4137-be88-9f21e43df885
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Index]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Stat
+		lineageTag: 81d1db3d-3b8e-4d11-9476-7813035d5eb5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stat]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		lineageTag: 76e48be2-04e6-456b-ab62-fa40e04f4f64
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Score]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ranker = ```
+			RAND()
+			    
+			```
+		formatString: 0.00000
+		lineageTag: c94cf881-f89e-4f18-b132-8cada1064194
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column ranker2 = RANKX(ALL(testTable2[ranker]),testTable2[ranker])
+		formatString: 0
+		lineageTag: dae5ea69-54a2-473d-9a36-e8d7f70754f2
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition testTable2-af0a6b97-46ef-4374-b433-dabb67481a13 = calculated
+		mode: import
+		source =
+				
+				UNION(
+				//first get the average scores compared to the apprentice background which has 0 modifiers
+				    SELECTCOLUMNS(FlatAverages,
+				        "Axis","1. All Backgrounds",
+				        "Index",FlatAverages[Index],
+				        "Stat",FlatAverages[Attribute],
+				        "Score",FlatAverages[Value])
+				        ,
+				    SELECTCOLUMNS(xInitiative,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","Init",
+				        "Score",xInitiative[Initiative])
+				        ,
+				    SELECTCOLUMNS(xFatigue,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","Fat",
+				        "Score",xFatigue[Fatigue])
+				        ,
+				    SELECTCOLUMNS(xHP,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","HP",
+				        "Score",xHP[HP])
+				        ,
+				    SELECTCOLUMNS(xResolve,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","Res",
+				        "Score",xResolve[Resolve])
+				        ,
+				    SELECTCOLUMNS(xMeleeAttack,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","MAtt",
+				        "Score",xMeleeAttack[MeleeAttack])
+				        ,
+				    SELECTCOLUMNS(xMeleeDefense,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","MDef",
+				        "Score",xMeleeDefense[MeleeDefense])
+				        ,
+				    SELECTCOLUMNS(xRangedAttack,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","RAtt",
+				        "Score",xRangedAttack[RangedAttack])
+				        ,
+				    SELECTCOLUMNS(xRangedDefense,
+				        "Axis","2. Selected Background",
+				        "Index",0,
+				        "Stat","RDef",
+				        "Score",xRangedDefense[RangedDefense])
+				        ,
+				    SELECTCOLUMNS(TestTable,
+				        "Axis",TestTable[Axis],
+				        "Index",TestTable[Index],
+				        "Stat",TestTable[Stat],
+				        "Score",TestTable[Score])
+				)
+
+	annotation PBI_Id = 655577788a974c819ac793e37eda3f10
+

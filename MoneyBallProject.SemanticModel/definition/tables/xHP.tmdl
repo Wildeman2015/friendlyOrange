@@ -1,0 +1,26 @@
+table xHP
+	lineageTag: a248887d-f5cf-464f-a372-2bb97992cd61
+
+	measure 'HP Value' = SELECTEDVALUE('xHP'[HP], 60)
+		formatString: 0
+		lineageTag: 498f0e00-cb1b-4fc3-9bc1-734b6809b444
+
+	column HP
+		formatString: 0
+		lineageTag: c8ef2ac1-a3ea-456b-b1a7-3224ac84eeef
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition xHP-9b2efaab-336d-454b-ab38-36694b226fa3 = calculated
+		mode: import
+		source = GENERATESERIES(30, 73, 1)
+
+	annotation PBI_Id = 3d59119af4c14cd294133043b29760ce
+
