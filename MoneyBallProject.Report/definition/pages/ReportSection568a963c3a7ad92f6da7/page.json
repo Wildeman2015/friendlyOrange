@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "ReportSection568a963c3a7ad92f6da7",
-  "displayName": "StatCheck",
+  "displayName": "Stat Check",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280
