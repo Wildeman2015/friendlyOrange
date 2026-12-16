@@ -4,7 +4,7 @@ table _Measures
 	measure tbBoxWhisker_StatComparison =
 			
 			IF(HASONEVALUE(Backgrounds[Background]),
-			    "Level 1 Stats compared to averages for other backgrounds and other " & SELECTEDVALUE(Backgrounds[Background]) & "S",
+			    "Level 1 Stats compared to averages for other backgrounds and other " & SELECTEDVALUE(Backgrounds[Background]) & "s",
 			    "Level 1 Stats compared to averages for other backgrounds")
 		lineageTag: 1627fe62-83b6-42cb-8dda-fb37dd064c1b
 
